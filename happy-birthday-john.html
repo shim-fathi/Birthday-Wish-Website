@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>💖 Happy Birthday John</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pink:#f472b6;--pink2:#fbcfe8;--gold:#f0c060;--lav:#c084fc;
+  --bg:#08040e;--glass:rgba(255,255,255,0.07);--gb:rgba(244,114,182,0.22);
+  --white:#fff5f9;--dim:rgba(255,200,220,0.5);
+}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Cormorant Garamond',serif;background:var(--bg);color:var(--white);user-select:none}
+
+/* Stars bg */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* Floating hearts */
+#hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fh{position:absolute;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(105vh) rotate(0deg) scale(.6);opacity:0}8%{opacity:.7}92%{opacity:.35}100%{transform:translateY(-8vh) rotate(360deg) scale(1.2);opacity:0}}
+
+/* Canvases */
+#pc,#cc{position:fixed;inset:0;pointer-events:none}
+#pc{z-index:2}#cc{z-index:3}
+
+/* Wipe transition */
+#wipe{position:fixed;inset:0;z-index:400;background:radial-gradient(ellipse at center,rgba(244,114,182,.12),var(--bg) 70%);opacity:0;pointer-events:none;transition:opacity .3s}
+#wipe.on{opacity:1;pointer-events:all}
+
+/* Countdown */
+#cdown{position:fixed;inset:0;z-index:500;background:radial-gradient(ellipse at center,rgba(18,5,35,.97),rgba(5,2,12,.99));display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+#cdown.on{opacity:1;pointer-events:all}
+#cnum{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(7rem,22vw,14rem);color:var(--pink);text-shadow:0 0 40px var(--pink),0 0 80px rgba(244,114,182,.4);line-height:1;animation:cIn 1s ease}
+@keyframes cIn{from{transform:scale(.4);opacity:0}60%{transform:scale(1.1)}to{transform:scale(1);opacity:1}}
+#clabel{font-family:'Josefin Sans',sans-serif;font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--dim);margin-top:.8rem}
+
+/* Music btn */
+#mbtn{position:fixed;bottom:1.4rem;right:1.4rem;z-index:9990;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(244,114,182,.3);backdrop-filter:blur(10px);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;box-shadow:0 0 18px rgba(244,114,182,.2)}
+#mbtn:hover{box-shadow:0 0 32px rgba(244,114,182,.5);transform:scale(1.1)}
+#mbtn.pulse{animation:mPulse 2s ease-in-out infinite}
+@keyframes mPulse{0%,100%{box-shadow:0 0 18px rgba(244,114,182,.2)}50%{box-shadow:0 0 40px rgba(244,114,182,.5)}}
+
+/* Scene dots */
+#dots{position:fixed;right:1.2rem;top:50%;transform:translateY(-50%);z-index:9990;display:flex;flex-direction:column;gap:.55rem}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(244,114,182,.2);border:1px solid rgba(244,114,182,.3);cursor:pointer;transition:all .3s}
+.dot.on{background:var(--pink);box-shadow:0 0 8px var(--pink);transform:scale(1.45)}
+
+/* Scenes */
+.scene{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem 1.5rem;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.scene.active{opacity:1;pointer-events:all}
+
+/* Shared */
+.lbl{font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);margin-bottom:.8rem}
+.card{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--gb);border-radius:20px;padding:1.6rem 1.8rem;width:100%;max-width:500px;box-shadow:0 8px 40px rgba(244,114,182,.09);position:relative}
+.card::before{content:'';position:absolute;inset:-1px;border-radius:21px;background:linear-gradient(135deg,rgba(244,114,182,.25),transparent 45%,rgba(240,192,96,.15),transparent);z-index:-1;animation:bShimmer 4s linear infinite}
+@keyframes bShimmer{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* Buttons — guaranteed visible */
+.btn{display:flex;align-items:center;justify-content:center;padding:.82rem 0;width:100%;max-width:260px;background:linear-gradient(135deg,rgba(244,114,182,.3),rgba(240,192,96,.18));border:1.5px solid rgba(244,114,182,.65);color:var(--white);font-family:'Josefin Sans',sans-serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:50px;margin-top:1.1rem;transition:all .3s ease;box-shadow:0 0 20px rgba(244,114,182,.22);flex-shrink:0;min-height:48px}
+.btn:hover{background:linear-gradient(135deg,rgba(244,114,182,.52),rgba(240,192,96,.32));box-shadow:0 0 36px rgba(244,114,182,.55);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+
+/* ── Scene 1 ── */
+#s1 .big-name{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(3.2rem,12vw,7rem);background:linear-gradient(135deg,var(--pink) 0%,var(--gold) 45%,var(--lav) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;filter:drop-shadow(0 0 22px rgba(244,114,182,.32));line-height:1.1}
+#s1 .tagline{font-style:italic;font-size:clamp(1rem,3.2vw,1.55rem);color:var(--pink2);opacity:.85;margin:.5rem 0 0}
+
+/* ── Scene 2 ── */
+#s2 .mem-ttl{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5vw,2.5rem);color:var(--pink2);text-shadow:0 0 18px rgba(244,114,182,.4);margin-bottom:.8rem}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;width:100%;max-width:420px}
+@media(max-width:420px){.pgrid{grid-template-columns:repeat(2,1fr);max-width:280px}}
+.pf{aspect-ratio:1;border-radius:12px;border:1px solid var(--gb);background:var(--glass);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;transform:scale(.8) translateY(14px);opacity:0;transition:transform .6s ease,opacity .6s ease,box-shadow .25s;cursor:pointer}
+.pf.show{transform:scale(1) translateY(0);opacity:1}
+.pf:hover{box-shadow:0 0 22px rgba(244,114,182,.5);transform:scale(1.06) translateY(-3px)!important;z-index:5}
+.pf .ico{font-size:clamp(1.6rem,4.5vw,2.5rem)}
+.pf .cap{font-family:'Josefin Sans',sans-serif;font-size:.57rem;letter-spacing:.07em;color:var(--dim);padding:0 .3rem;text-align:center;line-height:1.3}
+
+/* ── Scene 3 ── */
+#typed-out{font-style:italic;font-size:clamp(1rem,2.8vw,1.4rem);color:var(--white);line-height:1.9;text-align:left;min-height:130px}
+#typed-out .hl{color:var(--pink);font-style:normal;font-weight:600}
+#typed-out .gl{color:#fde68a;font-style:normal}
+.blink{display:inline-block;width:2px;height:1.1em;background:var(--pink);margin-left:2px;vertical-align:text-bottom;animation:blinkAnim .8s steps(2) infinite;box-shadow:0 0 6px var(--pink)}
+@keyframes blinkAnim{50%{opacity:0}}
+
+/* ── Scene 4 ── */
+#s4 .hint-top{font-family:'Josefin Sans',sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);margin-bottom:1rem}
+#hbtn{font-size:clamp(5rem,16vw,9rem);background:none;border:none;cursor:pointer;display:block;line-height:1;animation:hbeat 1.4s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(244,114,182,.65))}
+#hbtn:hover{filter:drop-shadow(0 0 40px rgba(244,114,182,.9))}
+#hbtn.pop{animation:hpop .55s ease forwards}
+@keyframes hbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.1)}70%{transform:scale(1)}}
+@keyframes hpop{0%{transform:scale(1);opacity:1}55%{transform:scale(2.6);opacity:.5}100%{transform:scale(0);opacity:0}}
+#s4 .hint-bot{font-style:italic;font-size:clamp(.95rem,3vw,1.4rem);color:var(--pink2);opacity:.82;margin-top:.9rem}
+
+/* ── Scene 5 ── */
+#s5 .gift-ttl{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5vw,2.5rem);color:var(--pink2);text-shadow:0 0 18px rgba(244,114,182,.4);margin-bottom:1rem}
+.gwrap{cursor:pointer;display:inline-block;transition:transform .3s;margin-bottom:1rem}
+.gwrap:hover{transform:translateY(-8px) scale(1.04)}
+.gbody{width:clamp(120px,20vw,170px);height:clamp(100px,17vw,145px);background:linear-gradient(135deg,rgba(244,114,182,.25),rgba(192,132,252,.18));border:1px solid rgba(244,114,182,.45);border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;font-size:3rem;box-shadow:0 8px 36px rgba(244,114,182,.2);transition:box-shadow .3s}
+.gwrap:hover .gbody{box-shadow:0 16px 52px rgba(244,114,182,.4)}
+.glid{position:absolute;top:-16px;left:-4px;right:-4px;height:33px;background:linear-gradient(135deg,rgba(244,114,182,.44),rgba(240,192,96,.32));border:1px solid rgba(244,114,182,.5);border-radius:6px;transition:transform .8s cubic-bezier(.34,1.56,.64,1),opacity .5s;transform-origin:top center;z-index:5}
+.glid.open{transform:rotateX(-115deg) translateY(-26px);opacity:0}
+.grh{position:absolute;top:-16px;bottom:0;left:50%;width:11px;margin-left:-5.5px;background:linear-gradient(90deg,rgba(240,192,96,.6),#ffd700,rgba(240,192,96,.6));z-index:6;border-radius:2px;box-shadow:0 0 8px rgba(240,192,96,.5)}
+.grv{position:absolute;left:-4px;right:-4px;height:11px;top:calc(50% - 5.5px);background:linear-gradient(180deg,rgba(240,192,96,.6),#ffd700,rgba(240,192,96,.6));z-index:6;border-radius:2px;box-shadow:0 0 8px rgba(240,192,96,.5)}
+.gbow{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:1.8rem;z-index:7;filter:drop-shadow(0 0 6px rgba(240,192,96,.5));animation:bowRock 3s ease-in-out infinite}
+@keyframes bowRock{0%,100%{transform:translateX(-50%) rotate(-5deg)}50%{transform:translateX(-50%) rotate(5deg)}}
+
+/* ── Scene 6 ── */
+#s6{background:radial-gradient(ellipse 90% 80% at 50% 50%,rgba(40,8,60,.95) 0%,rgba(8,4,14,.98) 100%)}
+#s6 .f-hb{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2rem,6.5vw,4.5rem);background:linear-gradient(135deg,var(--pink) 0%,var(--gold) 40%,var(--lav) 100%);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 2.5s linear infinite;line-height:1.1}
+#s6 .f-name{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.8rem,9vw,6.5rem);color:var(--white);text-shadow:0 0 30px var(--pink),0 0 60px rgba(244,114,182,.5);animation:npulse 3s ease-in-out infinite;line-height:1;margin-bottom:.5rem}
+@keyframes npulse{0%,100%{text-shadow:0 0 30px var(--pink),0 0 60px rgba(244,114,182,.4)}50%{text-shadow:0 0 50px var(--pink),0 0 100px rgba(244,114,182,.7)}}
+.fmsgs{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0}
+.fmsg{font-style:italic;font-size:clamp(.88rem,2.6vw,1.25rem);color:rgba(255,200,220,.82);line-height:1.55;opacity:0;transform:translateY(8px);animation:msgIn 1s ease forwards}
+.fmsg:nth-child(1){animation-delay:.6s}.fmsg:nth-child(2){animation-delay:1.2s}.fmsg:nth-child(3){animation-delay:1.8s}
+@keyframes msgIn{to{opacity:1;transform:translateY(0)}}
+.fmsg .hl{color:var(--pink);font-style:normal}.fmsg .gl{color:#fde68a;font-style:normal}
+.fcake{font-size:clamp(2.2rem,7vw,4rem);display:block;margin:.3rem 0;animation:cakeIn .9s .3s ease both,cakeBounce 2.2s 1.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(244,114,182,.5))}
+@keyframes cakeIn{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes cakeBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div id="hearts"></div>
+<canvas id="pc"></canvas>
+<canvas id="cc"></canvas>
+<div id="wipe"></div>
+
+<div id="cdown">
+  <div id="cnum">3</div>
+  <div id="clabel">Get Ready, John…</div>
+</div>
+
+<button id="mbtn" onclick="toggleMusic()">🎵</button>
+
+<div id="dots">
+  <div class="dot on"  onclick="go(0)"></div>
+  <div class="dot"     onclick="go(1)"></div>
+  <div class="dot"     onclick="go(2)"></div>
+  <div class="dot"     onclick="go(3)"></div>
+  <div class="dot"     onclick="go(4)"></div>
+  <div class="dot"     onclick="go(5)"></div>
+</div>
+
+<!-- Scene 1 — Opening -->
+<div id="s1" class="scene active">
+  <div class="lbl">✦ a surprise just for you ✦</div>
+  <div class="big-name">John 💖</div>
+  <div class="tagline">I made something special, just for you…</div>
+  <button class="btn" onclick="startJourney()">✦ Begin Your Surprise ✦</button>
+</div>
+
+<!-- Scene 2 — Memories -->
+<div id="s2" class="scene">
+  <div class="mem-ttl">Our Beautiful Moments 💖</div>
+  <div class="pgrid" id="pgrid"></div>
+  <button class="btn" onclick="go(2)">Continue ✦</button>
+</div>
+
+<!-- Scene 3 — Typing -->
+<div id="s3" class="scene">
+  <div class="card">
+    <div class="lbl">✦ a message from the heart ✦</div>
+    <div id="typed-out"><span class="blink"></span></div>
+  </div>
+  <button class="btn" id="tnext" style="opacity:0;pointer-events:none" onclick="go(3)">Next ✦</button>
+</div>
+
+<!-- Scene 4 — Heart -->
+<div id="s4" class="scene">
+  <div class="hint-top">Something's waiting for you…</div>
+  <button id="hbtn" onclick="explodeHeart()">💖</button>
+  <div class="hint-bot">Tap the heart, John 💕</div>
+</div>
+
+<!-- Scene 5 — Gift -->
+<div id="s5" class="scene">
+  <div class="gift-ttl">Your Surprise Is Here, John 🎁</div>
+  <div class="gwrap" onclick="openGift()">
+    <div class="gbody">
+      <div class="glid" id="glid"></div>
+      <div class="grh"></div><div class="grv"></div>
+      <div class="gbow">🎀</div>
+      <span style="position:relative;z-index:2">🎁</span>
+    </div>
+  </div>
+  <button class="btn" onclick="openGift()">✦ Open Your Surprise ✦</button>
+</div>
+
+<!-- Scene 6 — Finale -->
+<div id="s6" class="scene">
+  <div class="f-hb">Happy Birthday</div>
+  <div class="f-name">John 🎂</div>
+  <span class="fcake">🎂✨</span>
+  <div class="fmsgs">
+    <div class="fmsg">John, you are not just special — you are <span class="hl">irreplaceable</span> 💖</div>
+    <div class="fmsg">You mean <span class="gl">everything</span> to the people who love you 🌍</div>
+    <div class="fmsg">Stay happy, stay <span class="hl">wonderful</span>, stay <em>you</em> forever 💕</div>
+  </div>
+  <button class="btn" onclick="replayAll()">↺ Replay The Surprise</button>
+</div>
+
+<script>
+/* ═══ STARS ═══ */
+(function(){
+  const c=document.getElementById('stars'),ctx=c.getContext('2d');
+  let W,H,S=[];
+  function resize(){
+    W=c.width=innerWidth;H=c.height=innerHeight;
+    S=Array.from({length:140},()=>({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.3+.3,a:Math.random(),
+      da:(Math.random()-.5)*.005+.002,
+      col:Math.random()<.3?'rgba(240,192,96,':'rgba(244,114,182,'
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W/2,H*.35,0,W/2,H/2,Math.max(W,H)*.9);
+    g.addColorStop(0,'rgba(28,7,48,1)');g.addColorStop(.55,'rgba(13,5,25,1)');g.addColorStop(1,'rgba(8,4,14,1)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    S.forEach(s=>{
+      s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=s.col+s.a+')';ctx.shadowColor=s.col+'.5)';ctx.shadowBlur=s.r*4;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize();draw();window.addEventListener('resize',resize);
+})();
+
+/* ═══ FLOATING HEARTS ═══ */
+const HL=document.getElementById('hearts');
+const EM=['💖','💕','💗','💓','✨','🌸','💫','⭐','🎀'];
+function spawnHeart(){
+  const h=document.createElement('div');h.className='fh';
+  h.textContent=EM[Math.floor(Math.random()*EM.length)];
+  h.style.cssText=`left:${Math.random()*100}vw;font-size:${.8+Math.random()*1.1}rem;animation-duration:${9+Math.random()*9}s;animation-delay:${Math.random()*2}s`;
+  HL.appendChild(h);
+  setTimeout(()=>h.remove(),22000);
+}
+setInterval(spawnHeart,1200);
+for(let i=0;i<5;i++)setTimeout(spawnHeart,i*350);
+
+/* ═══ AUDIO (Web Audio API — no external files) ═══ */
+let AC,musicOn=false,mLoop=null;
+function getAC(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,type,dur,vol,t){
+  const ac=getAC(),o=ac.createOscillator(),g=ac.createGain();
+  o.connect(g);g.connect(ac.destination);
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.start(t);o.stop(t+dur+.01);
+}
+function chime(){const ac=getAC(),t=ac.currentTime;[523,659,784,1047].forEach((f,i)=>tone(f,'sine',.5,.07,t+i*.14));}
+function hPop(){const ac=getAC(),t=ac.currentTime;[523,659,880,1047,1319,1568].forEach((f,i)=>tone(f,'sine',.45,.09,t+i*.05));tone(200,'triangle',.4,.1,t);}
+function uSound(){const ac=getAC(),t=ac.currentTime;[392,494,587,740,880,1047,1319].forEach((f,i)=>tone(f,'sine',.65,.09,t+i*.08));}
+function wSound(){const ac=getAC(),t=ac.currentTime;[523,659,784,880,1047,1319,1047,784,659,784,880,1047,1175,1319].forEach((f,i)=>tone(f,'sine',.5,.11,t+i*.1));}
+
+function startAmbient(){
+  if(mLoop)return;musicOn=true;
+  document.getElementById('mbtn').classList.add('pulse');
+  const chords=[[261,329,392],[294,370,440],[220,277,349],[246,311,369]];let ci=0;
+  function loop(){
+    if(!musicOn){mLoop=null;return;}
+    const ac=getAC(),t=ac.currentTime;
+    chords[ci++%chords.length].forEach(f=>{
+      const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+      fl.type='lowpass';fl.frequency.value=700;
+      o.connect(fl);fl.connect(g);g.connect(ac.destination);
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+.5);g.gain.linearRampToValueAtTime(.016,t+2.8);g.gain.exponentialRampToValueAtTime(.001,t+4.5);
+      o.start(t);o.stop(t+5);
+    });
+    mLoop=setTimeout(loop,3700);
+  }
+  loop();
+}
+function toggleMusic(){
+  const btn=document.getElementById('mbtn');
+  musicOn=!musicOn;
+  if(musicOn){startAmbient();btn.textContent='🎵';btn.classList.add('pulse');}
+  else{clearTimeout(mLoop);mLoop=null;btn.textContent='🔇';btn.classList.remove('pulse');}
+}
+
+/* ═══ PARTICLES ═══ */
+const PC=document.getElementById('pc'),pctx=PC.getContext('2d');
+PC.width=innerWidth;PC.height=innerHeight;
+window.addEventListener('resize',()=>{PC.width=innerWidth;PC.height=innerHeight;});
+let pts=[];
+function burst(x,y,n,type){
+  const cols=['#f472b6','#fbcfe8','#fde68a','#c084fc','#fff','#fb7185'];
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,spd=Math.random()*7+2;
+    pts.push({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,life:1,decay:Math.random()*.014+.007,
+      sz:Math.random()*9+3,col:cols[Math.floor(Math.random()*cols.length)],
+      ch:type==='h'?['💖','💕','✨','💗','💫'][Math.floor(Math.random()*5)]:null,
+      rot:Math.random()*360,vr:(Math.random()-.5)*8,g:.13});
+  }
+}
+function drawPts(){
+  pctx.clearRect(0,0,PC.width,PC.height);
+  pts=pts.filter(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.life-=p.decay;p.rot+=p.vr;
+    if(p.life<=0)return false;
+    pctx.save();pctx.globalAlpha=p.life;pctx.translate(p.x,p.y);pctx.rotate(p.rot*Math.PI/180);
+    if(p.ch){pctx.font=(p.sz*2)+'px serif';pctx.textAlign='center';pctx.textBaseline='middle';pctx.fillText(p.ch,0,0);}
+    else{pctx.fillStyle=p.col;pctx.shadowColor=p.col;pctx.shadowBlur=p.sz*2;pctx.fillRect(-p.sz/2,-p.sz/2,p.sz,p.sz);}
+    pctx.restore();return true;
+  });
+  requestAnimationFrame(drawPts);
+}
+drawPts();
+
+/* ═══ CONFETTI ═══ */
+const CC=document.getElementById('cc'),cctx=CC.getContext('2d');
+function launchConfetti(){
+  CC.width=innerWidth;CC.height=innerHeight;
+  const cols=['#f472b6','#fde68a','#c084fc','#fbcfe8','#a5f3fc','#fff','#fb923c'];
+  const pcs=Array.from({length:180},()=>({
+    x:Math.random()*CC.width,y:Math.random()*-CC.height,
+    w:Math.random()*12+4,h:Math.random()*6+3,
+    col:cols[Math.floor(Math.random()*cols.length)],
+    rot:Math.random()*360,vr:(Math.random()-.5)*8,
+    vx:(Math.random()-.5)*3,vy:Math.random()*4+2,
+  }));
+  let fr=0;
+  (function draw(){
+    cctx.clearRect(0,0,CC.width,CC.height);
+    pcs.forEach(p=>{
+      cctx.save();cctx.translate(p.x,p.y);cctx.rotate(p.rot*Math.PI/180);
+      cctx.fillStyle=p.col;cctx.globalAlpha=.85;cctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      cctx.restore();p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      if(p.y>CC.height){p.y=-20;p.x=Math.random()*CC.width;}
+    });
+    if(++fr<340)requestAnimationFrame(draw);else cctx.clearRect(0,0,CC.width,CC.height);
+  })();
+}
+
+/* ═══ MEMORIES ═══ */
+const MEMS=[
+  {ico:'🌸',cap:'The day it all began 💖'},
+  {ico:'🌙',cap:'Our midnight talks 🥺'},
+  {ico:'☕',cap:'Coffee & laughter ✨'},
+  {ico:'🎵',cap:'Our favourite songs 🎶'},
+  {ico:'🌺',cap:'Moments I treasure 🌸'},
+  {ico:'⭐',cap:'You light up my world 💫'},
+];
+(function(){
+  const g=document.getElementById('pgrid');
+  MEMS.forEach(m=>{
+    const d=document.createElement('div');d.className='pf';
+    d.innerHTML=`<div class="ico">${m.ico}</div><div class="cap">${m.cap}</div>`;
+    g.appendChild(d);
+  });
+})();
+
+/* ═══ TYPING ═══ */
+const MSGS=[
+  {t:'John…',cl:'',p:700},{t:' you are not just special.',cl:'',p:900},
+  {t:'\n\nYou are my ',cl:'',p:0},{t:'happiness,',cl:'hl',p:350},
+  {t:' my comfort,',cl:'',p:250},{t:' my smile 💕',cl:'hl',p:1100},
+  {t:'\n\nEvery memory with you is a ',cl:'',p:0},{t:'treasure',cl:'gl',p:550},
+  {t:' I hold close to my heart.',cl:'',p:1000},
+  {t:'\n\nToday is your day — you are ',cl:'',p:0},
+  {t:'loved',cl:'hl',p:350},{t:' beyond words 🌸',cl:'',p:500},
+];
+function runTyping(){
+  const el=document.getElementById('typed-out');
+  el.innerHTML='<span class="blink"></span>';
+  let i=0;
+  function next(){
+    if(i>=MSGS.length){
+      const nb=document.getElementById('tnext');nb.style.opacity='1';nb.style.pointerEvents='all';return;
+    }
+    const m=MSGS[i++],cursor=el.querySelector('.blink');
+    if(m.t.startsWith('\n')){
+      const clean=m.t.replace(/\n/g,'');
+      el.insertBefore(document.createElement('br'),cursor);
+      if(m.t.includes('\n\n'))el.insertBefore(document.createElement('br'),cursor);
+      if(clean){const s=document.createElement('span');if(m.cl)s.className=m.cl;s.textContent=clean;el.insertBefore(s,cursor);}
+      setTimeout(next,m.p||300);return;
+    }
+    const sp=document.createElement('span');if(m.cl)sp.className=m.cl;sp.textContent='';
+    el.insertBefore(sp,cursor);
+    let ci=0;const chars=[...m.t];
+    (function tc(){if(ci<chars.length){sp.textContent+=chars[ci++];setTimeout(tc,35);}else setTimeout(next,m.p);})();
+  }
+  next();
+}
+
+/* ═══ HEART ═══ */
+let giftOpened=false;
+function explodeHeart(){
+  const btn=document.getElementById('hbtn'),r=btn.getBoundingClientRect();
+  btn.classList.add('pop');hPop();
+  burst(r.left+r.width/2,r.top+r.height/2,80,'h');
+  burst(r.left+r.width/2,r.top+r.height/2,45,'s');
+  setTimeout(()=>go(4),850);
+}
+
+/* ═══ GIFT ═══ */
+function openGift(){
+  if(giftOpened)return;giftOpened=true;
+  uSound();
+  document.getElementById('glid').classList.add('open');
+  burst(innerWidth/2,innerHeight/2,90,'h');burst(innerWidth/2,innerHeight/2,70,'s');
+  launchConfetti();countdown(()=>go(5));
+}
+
+/* ═══ COUNTDOWN ═══ */
+function countdown(cb){
+  const ov=document.getElementById('cdown'),el=document.getElementById('cnum');
+  ov.classList.add('on');let n=3;
+  (function tick(){
+    el.textContent=n===0?'🎉':n;
+    el.style.animation='none';void el.offsetWidth;el.style.animation='cIn 1s ease';
+    chime();
+    if(n===0)setTimeout(()=>{ov.classList.remove('on');cb&&cb();},700);
+    else{n--;setTimeout(tick,1000);}
+  })();
+}
+
+/* ═══ SCENE NAV ═══ */
+const SIDS=['s1','s2','s3','s4','s5','s6'];
+let cur=0;
+function go(idx){
+  if(idx===cur)return;
+  const wipe=document.getElementById('wipe');
+  wipe.classList.add('on');chime();
+  setTimeout(()=>{
+    document.getElementById(SIDS[cur]).classList.remove('active');
+    cur=idx;
+    document.getElementById(SIDS[cur]).classList.add('active');
+    updateDots();wipe.classList.remove('on');
+    if(cur===1)setTimeout(revealMems,200);
+    if(cur===2)setTimeout(runTyping,300);
+    if(cur===5){wSound();setTimeout(launchConfetti,150);}
+  },280);
+}
+function revealMems(){document.querySelectorAll('.pf').forEach((f,i)=>setTimeout(()=>f.classList.add('show'),i*120));}
+function updateDots(){document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));}
+function startJourney(){
+  if(AC)AC.resume();else AC=new(window.AudioContext||window.webkitAudioContext)();
+  startAmbient();go(1);
+}
+function replayAll(){
+  giftOpened=false;
+  document.getElementById('glid').classList.remove('open');
+  document.getElementById('hbtn').classList.remove('pop');
+  document.getElementById('typed-out').innerHTML='<span class="blink"></span>';
+  const nb=document.getElementById('tnext');nb.style.opacity='0';nb.style.pointerEvents='none';
+  document.querySelectorAll('.pf').forEach(f=>f.classList.remove('show'));
+  const wipe=document.getElementById('wipe');wipe.classList.add('on');
+  setTimeout(()=>{
+    document.getElementById(SIDS[cur]).classList.remove('active');
+    cur=0;document.getElementById('s1').classList.add('active');
+    updateDots();wipe.classList.remove('on');
+  },300);
+}
+document.addEventListener('touchstart',()=>{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();}},{ once:true });
+</script>
+</body>
+</html>
